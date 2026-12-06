@@ -1,0 +1,8 @@
+{
+ "poker chairs (#958): every roster Ooga, seated at every seat as far back on its chair as its shins allow, clears the seat's front, the rail, the stone top and the pedestal, its knees and shins in under the table's edge": {
+  "streak": 2,
+  "first": "2026-12-06T18:27:21.361Z",
+  "last": "2026-12-06T18:33:44.859Z",
+  "detail": "{\"count\":70,\"failing\":[{\"handle\":\"YellowBrokeIt\",\"height\":0.964,\"width\":0.8971608120643794,\"fwd\":0.15161904596001807,\"hit\":\"top\",\"under\":true}],\"shortest\":\"btcmcboatface\",\"tallest\":\"SatsMason\",\"widest\":\"rot13maxi\",\"tube\":{\"y\":0.8300000000000001,\"half\":0.08499999999999996,\"across\":0.10999999999999988},\"underside\":[[0,0.52],[0.8,0.52],[0.9,0.7],[1,0.7]]}"
+ }
+}

@@ -1,0 +1,131 @@
+[
+  {
+    "name": "{\"leg\":{\"0\":-2.45,\"-1.6\":-2.15,\"-2.8\":-1.9,\"-3.4\":-1.75,\"-5.6\":-1.5,\"-6.1\":-1.5},\"foot\":-1.5}",
+    "height": 0.964,
+    "width": 0.8971608120643794,
+    "fwd": 0.09172303873671549,
+    "nonArmVertices": 6440,
+    "seatHits": 0,
+    "seats": [
+      {
+        "seat": 1,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 2,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 3,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 4,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 5,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 6,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 7,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 8,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      },
+      {
+        "seat": 9,
+        "rail": 0,
+        "top": 0,
+        "pedestal": 0,
+        "reachIn": true,
+        "legPointsUnder": 66
+      }
+    ],
+    "pass": true,
+    "tube": {
+      "y": 0.8300000000000001,
+      "half": 0.08499999999999996,
+      "across": 0.10999999999999988
+    },
+    "pedestal": {
+      "a": 1.5554999999999999,
+      "b": 1.05225,
+      "top": 0.52
+    },
+    "underside": [
+      [
+        0,
+        0.52
+      ],
+      [
+        0.8,
+        0.52
+      ],
+      [
+        0.9,
+        0.7
+      ],
+      [
+        1,
+        0.7
+      ]
+    ],
+    "firstTwoLegRings": [
+      [
+        0,
+        2.890734942857143,
+        2.835673428571428,
+        0.8477228571428571,
+        0.045,
+        0.38567342857142806
+      ],
+      [
+        -1.6,
+        2.9670299999999994,
+        2.795445714285714,
+        0.9324951428571429,
+        0,
+        0.6454457142857142
+      ]
+    ]
+  }
+]
