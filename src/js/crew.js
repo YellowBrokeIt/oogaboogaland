@@ -9201,6 +9201,7 @@
       if (player) clearHeadLook(player);
       if (!player) return;
       const cave = player;
+      if (BL.yellowStudioGame?.enabled) BL.yellowStudioGame.release(cave);
       if (cave.legForm || cave.legDirection) BL.appleLegs.set(cave, false);
       BL.equipment?.clear(cave);
       if (passiveNpcs && !ctx.playerName) clearCombatEffects(cave);
@@ -9747,6 +9748,7 @@
     const update = (dt, now) => {
       elapsed = now;
       if (renewed.size) renewNamed();
+      if (BL.yellowStudioGame?.enabled) BL.yellowStudioGame.update(player);
       if (player?.legDirection) BL.appleLegs.step(player, dt);
       // Solo island games retain their roster, but only the driven Ooga advances.
       const npcPaused = !!(ctx.npcPaused && ctx.npcPaused());
@@ -9865,6 +9867,7 @@
       if (stopRenewing) stopRenewing();
       sleepTracing = false; sleepHistory.length = 0;
       planQueue.length = 0;
+      if (BL.yellowStudioGame?.enabled) BL.yellowStudioGame.release(player);
       player = null;
       for (let i = members.length - 1; i >= 0; i--) if (members[i].npc) disposeBody(members[i]);
       members.length = 0;

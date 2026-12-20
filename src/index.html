@@ -198,6 +198,10 @@
       <div><button type="button" id="arrival-guide">Guide me to Mempool</button><button type="button" id="arrival-roam">Explore freely</button><button type="button" id="arrival-fly" hidden>Flyover</button></div>
     </section>
     <div id="block-occasion" role="status" hidden></div>
+    <aside id="yellow-studio-control" hidden aria-label="Private Yellow Studio">
+      <button id="yellow-studio-button" type="button" aria-pressed="false" aria-describedby="yellow-studio-status">Connect Yellow Studio</button>
+      <span id="yellow-studio-status" role="status"></span>
+    </aside>
 
     <header class="topbar">
       <div class="brand">
@@ -3304,6 +3308,8 @@
   <script src="js/character-aura.js"></script>
   <script src="js/character-power.js"></script>
   <script src="js/apple-legs.js"></script>
+  <script src="js/yellow-studio-bridge.js"></script>
+  <script src="js/yellow-reactions.js"></script>
   <script src="js/crew.js"></script>
   <script src="js/npc-paths.js"></script>
   <script src="js/island-layout.js"></script>
@@ -3325,6 +3331,9 @@
   <script src="js/pool-wildlife.js"></script>
   <script src="js/timechain-rooms.js"></script>
   <script src="js/deferred.js"></script>
+  <script src="js/yellow-studio-preview.js" data-defer="yellow-studio-preview"></script>
+  <script src="js/yellow-studio-og.js" data-defer="yellow-studio-og"></script>
+  <script src="js/yellow-studio-game.js"></script>
   <script src="js/terrain-snapshot.js" data-defer="terrain-cache"></script>
   <script src="js/terrain-cache.js" data-defer="terrain-cache"></script>
   <script src="js/build-tasks.js"></script>

@@ -154,6 +154,8 @@
     if (!name) return false;
     const character = BL.characters.get(name);
     if (!character || (character.baked || null) === (traits.baked || null) || refused.get(cave) === character) return false;
+    // In the opt-in private preview, restore the ordinary rig before a genuine public publication is applied.
+    if (BL.yellowStudioGame?.enabled) BL.yellowStudioGame.release(cave);
     if (BL.characterWardrobe && !BL.characterWardrobe.reset(cave)) { refused.set(cave, character); return false; }
     const fresh = (BL.contributors || BL.characters).traitsFor(name), target = BL.models.templateFor(fresh);
     const base = bases.get(cave) || cave.template, hat = BL.characterEquipment?.detach(cave);

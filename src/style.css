@@ -20031,3 +20031,12 @@ body[data-active-scene="deep"] .message-line { padding: 5px 9px; border-radius: 
   from { transform: translateY(0); opacity: .55; }
   to { transform: translateY(-36px); opacity: .95; }
 }
+
+/* Personal Yellow Studio control: only the opted-in fork preview unhides it. */
+#yellow-studio-control { position:absolute; z-index:9; top:calc(118px + var(--safe-top)); right:calc(12px + var(--safe-right)); display:grid; gap:4px; justify-items:end; max-width:calc(100% - 24px); pointer-events:none; text-align:right; }
+#yellow-studio-control[hidden] { display:none; }
+#yellow-studio-button { pointer-events:auto; background:#242222; color:#ffe363; border:1px solid #d6aa35; border-radius:8px; padding:8px 11px; min-height:42px; font-size:12px; font-weight:700; cursor:pointer; }
+#yellow-studio-button[aria-pressed="true"] { background:#ffe363; color:#222; }
+#yellow-studio-button:disabled { opacity:.65; cursor:default; }
+#yellow-studio-status { color:#fff; font-size:12px; text-shadow:0 1px 3px #000; }
+@media (max-width:640px) { #yellow-studio-control { top:calc(128px + var(--safe-top)); } }

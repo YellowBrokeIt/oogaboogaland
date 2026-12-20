@@ -218,6 +218,7 @@
       applied.set(cave, { value, geometryEpoch, pending: true });
       ensure(s); return;
     }
+    if (BL.yellowStudioGame?.enabled) BL.yellowStudioGame.beforeWardrobe(cave, wardrobe);
     BL.characterWardrobe?.apply(cave, wardrobe);
     BL.characterEquipment.apply(cave, s, value ? value.size : 100);
     applied.set(cave, { value, geometryEpoch, pending: false });
