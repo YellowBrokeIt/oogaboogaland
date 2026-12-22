@@ -5,6 +5,33 @@
   const BL=window.BL;
   // Page-wide, so a command id never repeats across DSB visits.
   let sequence=0;
+  // Offline-only artwork for the dedicated private architecture preview. The live surface remains the native video.
+  const standbyCanvas=()=>{
+    const c=document.createElement("canvas");c.width=640;c.height=320;const g=c.getContext("2d");
+    const gradient=(x,y,w,h,stops)=>{const a=g.createLinearGradient(x,y,x,y+h);for(const [v,col] of stops)a.addColorStop(v,col);g.fillStyle=a;g.fillRect(x,y,w,h);};
+    const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h);};
+    const poly=(ps,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(...ps[0]);for(const pt of ps.slice(1))g.lineTo(...pt);g.closePath();g.fill();};
+    gradient(0,0,640,205,[[0,"#23265b"],[.47,"#6f3a9d"],[1,"#f392ad"]]);
+    const sunX=493,sunY=130,r=65;
+    for(let i=0;i<30;i++){const y=sunY-r+i*4.3,w=Math.sqrt(Math.max(0,r*r-(y-sunY)**2));rect(sunX-w,y,w*2,3.8,i<14?"#ffd2aa":"#fa97ad");}
+    poly([[0,109],[46,91],[101,109],[137,84],[183,110],[238,94],[289,128],[373,146],[404,167],[640,165],[640,215],[0,215]],"#3b3d76");
+    poly([[0,135],[49,111],[101,143],[139,125],[188,160],[235,152],[279,179],[333,189],[333,215],[0,215]],"#292f5b");
+    gradient(0,190,640,130,[[0,"#6b4f99"],[.35,"#43477d"],[1,"#252c61"]]);
+    for(let i=0;i<27;i++){const w=18+(i*7%87)+(i*1.25),x=sunX-w/2+Math.sin(i*2.7)*19,y=194+i*4.4;rect(x,y,w,1.3,i%4===0?"#eaa5bd":i%3===0?"#c373b7":"#805d9d");}
+    const walls=["#f0d8c8","#ecd9d8","#c0badc","#e5c4c6","#cabedc"];
+    for(let row=0;row<5;row++)for(let col=0;col<10-row;col++){
+      const x=6+col*28+(row%2)*12,y=179-row*19-col*1.5,h=19+((row*9+col*3)%10),w=23+(col%3)*3;
+      if(x>312-row*37)continue;rect(x,y-h,w,h,walls[(row+col)%walls.length]);rect(x+w-4,y-h+1,4,h-1,"#a798bc");rect(x-1,y-h-2,w+2,3,"#ddd0d7");
+      rect(x+4,y-h+7,4,6,(row+col)%4===0?"#ffd69b":"#4f5487");rect(x+13,y-h+7,4,6,(row+col)%5===0?"#ffd69b":"#4f5487");rect(x+9,y-9,6,9,"#38648e");
+      if((row*7+col)%6===1){rect(x+w-8,y-h-10,6,8,"#e9d8d2");rect(x+w-9,y-h-11,7,2,"#6087b5");}
+    }
+    rect(95,83,27,29,"#e9d1c7");rect(91,109,35,3,"#b3a5cc");g.fillStyle="#668bd5";g.beginPath();g.arc(109,83,14,Math.PI,0);g.fill();rect(107,64,3,7,"#dfd5d8");rect(104,66,9,2,"#dfd5d8");rect(105,96,7,13,"#565b8f");
+    poly([[0,181],[62,192],[121,190],[194,199],[249,193],[293,199],[284,205],[0,208]],"#a49abd");
+    for(let i=0;i<15;i++){const x=8+i*18,y=205+(i*11%20);rect(x,y,5+i%5,1.7,i%3===0?"#e6bda8":"#8c78b3");}
+    poly([[365,223],[389,225],[383,230],[370,231]],"#cfcbd7");poly([[376,197],[376,222],[360,222]],"#f0d8d2");poly([[378,203],[389,222],[378,222]],"#c7c6db");rect(375,197,1,29,"#756c9d");
+    for(let i=0;i<30;i++){const x=(i*67+11)%640,y=238+(i*13)%76;rect(x,y,7+(i*3%31),1,i%4===0?"#665792":"#4f528b");}
+    return c;
+  };
   const create=({onOpen=()=>{},onSeatRejected=()=>{}}={})=>{
     const dialog=document.createElement("dialog");dialog.className="studio-session";dialog.setAttribute("aria-label","DSB Studio shared session");
     dialog.innerHTML='<header><h2>DSB Studio</h2><button type="button" data-close>Return to room</button></header><p data-status role="status">Sign in to join the shared Studio.</p><video playsinline preload="metadata" aria-label="Shared Studio program"></video><p data-program></p><p data-playback role="status"></p><p data-screen-state role="status"></p><div class="studio-controls"><button type="button" data-sound>Enable Studio sound</button><button type="button" data-retry hidden>Retry sound</button><button type="button" data-mic>Join conversation</button><button type="button" data-listen-off>Leave Studio audio</button></div><p data-audio role="status">Studio sound off.</p><p data-mic-reason></p><p data-mic-error role="status"></p><div class="studio-controls"><button type="button" data-raise hidden>Raise hand</button><button type="button" data-lower hidden>Lower hand</button><button type="button" data-captions>Show captions</button></div><details><summary>Transcript and description</summary><p data-transcript></p><a data-transcript-link>Open transcript</a></details><details><summary>Personal sound and microphone setup</summary><label>Program level for you <input data-program-level type="range" min="0" max="1" step=".05" value="1"></label><label>Voice level for you <input data-voice-level type="range" min="0" max="1" step=".05" value="1"></label><label>Microphone <select data-device><option value="">Default microphone</option></select></label><button type="button" data-preflight>Test microphone locally</button><button type="button" data-cancel-preflight>Release test microphone</button><label>Local microphone level <meter data-meter min="0" max="1" value="0"></meter></label><p data-preflight-state>Testing never publishes your microphone. Joining conversation is a separate action.</p></details><section data-host hidden><h3>Host controls</h3><button type="button" data-claim>Become host</button><div data-presenter hidden><button type="button" data-presentation>Present</button><button type="button" data-discussion>Open discussion</button><button type="button" data-qa>Open Q&amp;A</button><label>Reviewed program <select data-source></select></label><button type="button" data-next>Next reviewed program</button><button type="button" data-play>Play program</button><button type="button" data-pause>Pause program</button><label>Program position <input data-seek type="range" min="0" max="0" step=".1" value="0"></label><label>Shared program volume <input data-volume type="range" min="0" max="1" step=".05" value=".65"></label><label>Participant <select data-participant></select></label><button type="button" data-invite>Invite raised hand</button><button type="button" data-restore>Restore speaking eligibility</button><button type="button" data-transfer>Transfer host</button><button type="button" data-revoke>Revoke speaking</button><button type="button" data-release>Release host</button></div></section><p data-error role="status"></p>';
@@ -139,7 +166,7 @@
       if(room?.screen)delete room.screen.geometry.imageSurface;room=null;BL.voice.stop();
     };
     return {
-      enter:r=>{if(disposed)return;visit++;attempting=false;active=true;room=r;state=BL.net.state.studio||null;loadSource();r.screen.geometry.imageSurface={dynamic:true,asset:{width:320,height:180,load:()=>video},rect:[-3.5,-1.75,7,3.5]};reconcile();reflect();},
+      enter:r=>{if(disposed)return;visit++;attempting=false;active=true;room=r;state=BL.net.state.studio||null;loadSource();r.screen.geometry.imageSurface=r.previewStandby&&new URLSearchParams(location.search).get("net")==="0"?{canvas:standbyCanvas(),version:1,pixelScreen:true,smooth:true,rect:[-3.5,-1.75,7,3.5]}:{dynamic:true,asset:{width:320,height:180,load:()=>video},rect:[-3.5,-1.75,7,3.5]};reconcile();reflect();},
       leave,open:()=>{if(!active||dialog.open)return;returnFocus=document.activeElement;dialog.showModal();BL.dsbMenuShell?.present(dialog,true);onOpen(true);reflect();},close,
       seat:seat=>{seatClaim=seat;awaitingSeat=seat!==null;command(seat===null?"stand":"seat",seat===null?{}:{seat});},
       update:dt=>{if(!active)return;const talking=state?.hostId&&(isHost()?BL.voice.stats.speaking:BL.voice.speaking?.(state.hostId));const target=talking?0.35:1;programGain+=(target-programGain)*(1-Math.exp(-Math.min(dt,.1)/(talking?0.08:0.45)));if(state)video.volume=Math.max(0,Math.min(1,state.volume*programGain*personalProgram));elapsed+=dt;if(elapsed>.5){elapsed=0;reconcile();reflect();}},

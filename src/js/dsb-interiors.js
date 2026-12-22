@@ -86,12 +86,14 @@
       }
       return true;
     };
-    const clampCamera=(p,focus)=>{
+    const clampCamera=(p,focus,feet,actor)=>{
       if(!active){p.y=Math.max(p.y,exteriorGround(p.x,p.z)+1);return;}
-      const b=active.room.bounds;
+      const room=active.room,b=room.bounds;
       p.x=Math.max(b.minX+.2,Math.min(b.maxX-.2,p.x));p.z=Math.max(b.minZ+.2,Math.min(b.maxZ-.2,p.z));
-      p.y=Math.max(active.room.groundAt(p.x,p.z)+.74,Math.min(active.room.ceiling-.7,p.y));
-      active.room.clampCamera?.(p,focus);
+      const floor=room.layered?room.groundAt(p.x,p.z,feet,feet,actor):room.groundAt(p.x,p.z);
+      const roof=room.layered?Math.min(room.ceiling,room.ceilingAt?.(p.x,p.z,feet,actor)??room.ceiling):room.ceiling;
+      p.y=Math.max(floor+.74,Math.min(roof-.7,p.y));
+      room.clampCamera?.(p,focus,feet,actor);
     };
     return {registry,rooms,audio,
       get lighting(){return active?.room.lighting||null;},request,target,update,walkable,clampCamera,
