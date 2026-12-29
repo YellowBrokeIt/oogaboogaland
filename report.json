@@ -1,0 +1,23 @@
+{
+  "handle": "YellowBrokeIt",
+  "sameFile": true,
+  "reference": "345b8a213dd5782e52f85dfa29a358cf76dad062e8a0a92f45f06656a538a831",
+  "candidate": "345b8a213dd5782e52f85dfa29a358cf76dad062e8a0a92f45f06656a538a831",
+  "sections": [],
+  "rig": [],
+  "grip": [],
+  "stance": {
+    "reference": {
+      "rootY": 0.23499999999999996,
+      "hip": 0.235,
+      "headOffset": 1.2953749999999997
+    },
+    "candidate": {
+      "rootY": 0.23499999999999996,
+      "hip": 0.235,
+      "headOffset": 1.2953749999999997
+    }
+  },
+  "differences": [],
+  "samples": "7fb88156722ab27102be4974ba53e803cbf399e6f9070458a2cac3db38a0ecad"
+}
